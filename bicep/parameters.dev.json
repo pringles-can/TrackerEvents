@@ -1,0 +1,44 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "location": {
+      "value": "eastus"
+    },
+    "applicationName": {
+      "value": "WorkAssignmentTracker"
+    },
+    "environment": {
+      "value": "dev"
+    },
+    "sqlAdministratorLogin": {
+      "value": "sqladmin"
+    },
+    "sqlAdministratorPassword": {
+      "reference": {
+        "keyVault": {
+          "id": "/subscriptions/{subscription-id}/resourceGroups/{rg-name}/providers/Microsoft.KeyVault/vaults/{vault-name}"
+        },
+        "secretName": "SqlAdminPassword"
+      }
+    },
+    "azureMapsSubscriptionKey": {
+      "reference": {
+        "keyVault": {
+          "id": "/subscriptions/{subscription-id}/resourceGroups/{rg-name}/providers/Microsoft.KeyVault/vaults/{vault-name}"
+        },
+        "secretName": "AzureMapsSubscriptionKey"
+      }
+    },
+    "tags": {
+      "value": {
+        "Environment": "dev",
+        "Project": "WorkAssignmentTracker",
+        "ManagedBy": "Bicep"
+      }
+    }
+  }
+}
+
+
+
