@@ -1,0 +1,11 @@
+# Bicep deployment artifacts
+*.json.bak
+*.bicep.bak
+
+# Azure CLI cache
+.azure/
+
+# IDE
+.vscode/
+.idea/
+
